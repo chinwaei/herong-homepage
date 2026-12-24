@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-paper text-ink font-sans antialiased;
+}
+
+::selection {
+  background: #3b5bdb;
+  color: #f7f6f3;
+}
+
+@keyframes cape {
+  0%,
+  100% {
+    transform: skewY(0deg) scaleY(1);
+  }
+  50% {
+    transform: skewY(2.5deg) scaleY(1.04);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(0, -6px);
+  }
+}
+
+@keyframes boat-sway {
+  0%,
+  100% {
+    transform: rotate(-1.2deg) translateY(0);
+  }
+  50% {
+    transform: rotate(1.2deg) translateY(2px);
+  }
+}
+
+@keyframes wave-shift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-80px);
+  }
+}
+
+@keyframes rise-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cape-flutter {
+  transform-origin: 50% 0%;
+  animation: cape 4.5s ease-in-out infinite;
+}
+
+.animate-breathe {
+  animation: breathe 3.2s ease-in-out infinite;
+}
+
+.animate-drift {
+  animation: drift 7s ease-in-out infinite;
+}
+
+.boat-sway {
+  transform-origin: 50% 90%;
+  animation: boat-sway 5s ease-in-out infinite;
+}
+
+.wave-shift {
+  animation: wave-shift 14s linear infinite;
+}
+
+.explorer-frame {
+  background-color: #f4e7d5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='208' height='8' viewBox='0 0 208 8'%3E%3Crect width='52' height='8' fill='%23f7f0e6'/%3E%3Crect x='52' width='52' height='8' fill='%23f2dfc8'/%3E%3Crect x='104' width='52' height='8' fill='%23efd1b4'/%3E%3Crect x='156' width='52' height='8' fill='%23e5c5a9'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+.rise-fade {
+  animation: rise-fade 0.8s ease-out both;
+}
+
+.fade-text {
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
